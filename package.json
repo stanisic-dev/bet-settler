@@ -1,0 +1,29 @@
+{
+  "name": "bet-settler",
+  "version": "0.1.0",
+  "description": "Settle football bets from the final score: 1X2, double chance, draw-no-bet, over/under, BTTS, Asian handicap with quarter lines, correct score, HT/FT, team totals, first half and accumulators with void legs.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test \"dist-test/test/*.test.js\"",
+    "coverage": "tsc -p tsconfig.test.json && node --test --experimental-test-coverage --test-coverage-exclude=\"dist-test/test/**\" \"dist-test/test/*.test.js\"",
+    "demo": "npm run build && rm -rf docs/lib && mkdir -p docs/lib && cp dist/*.js docs/lib/",
+    "check:docs": "node tools/check-docs.mjs"
+  },
+  "keywords": ["betting", "settlement", "asian-handicap", "quarter-line", "over-under", "football", "soccer", "accumulator"],
+  "author": "Stanišić (stanisic-dev)",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  },
+  "homepage": "https://stanisic-dev.github.io/bet-settler/",
+  "repository": { "type": "git", "url": "https://github.com/stanisic-dev/bet-settler.git" }
+}
