@@ -36,7 +36,7 @@
   input[type="text"] { height: 34px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; font-size: 14px; padding: 0 10px; min-width: 0; }
   input.odds { width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
   input.bad { border-color: var(--bad); }
-  .grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
   .panel { border: 1px solid var(--line); border-radius: 8px; background: var(--soft); padding: 14px; min-width: 0; }
   .score { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px 12px; align-items: center; }
   .score .hd { font-size: 13px; color: var(--muted); text-align: center; }
@@ -99,7 +99,7 @@
     .leg .lm { grid-area: lm; } .leg .lo { grid-area: lo; } .leg .ls { grid-area: ls; } .leg .lv { grid-area: lv; } .leg .ld { grid-area: ld; } .leg .res { grid-area: lr; }
     .total { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "m o" "b n" "x x"; }
-    .add { flex-wrap: wrap; } .add button { flex: 1 1 auto; }
+    .add input { min-width: 0; } .add button { flex: 0 0 auto; }
     .bar button { flex: 1 1 auto; }
   }
   @media (prefers-reduced-motion: reduce) { .toggle .knob, .toggle .knob::after { transition: none; } }
