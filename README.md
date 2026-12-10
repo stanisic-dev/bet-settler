@@ -1,13 +1,36 @@
+<!-- bet-settler · README styled per stanisic-dev README-STYLE.md -->
+<p align="center">
+  <a href="https://stanisic-dev.github.io/bet-settler/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/media/banner-light.png">
+      <img alt="bet-settler — Every market settled from the final score" src="docs/media/banner-dark.png" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev/bet-settler/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/stanisic-dev/bet-settler/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/bet-settler/commits/main"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-ff8a3d?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/bet-settler"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white"></a>
+  <a href="https://stanisic-dev.github.io/bet-settler/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-ff5a1f?style=flat-square&logo=googlechrome&logoColor=white"></a>
+</p>
+
 # bet-settler
 
-[![CI](https://github.com/stanisic-dev/bet-settler/actions/workflows/ci.yml/badge.svg)](https://github.com/stanisic-dev/bet-settler/actions/workflows/ci.yml)
+**Every market settled from the final score**
 
 Settle football bets from the final score. You give it a market (`AH home -0.75`, `O/U 2.25 over`, `HTFT X/1`…),
 the decimal odds and the score; it tells you whether the bet won, lost, pushed or half-won, what one unit of stake
 returns, and a one-line explanation of why. It also settles accumulators with void legs. It is a pure function:
 no clock, no database, no network, so every rule is pinned down by a table of tests.
 
-**Live demo:** https://stanisic-dev.github.io/bet-settler/ — set a final and half-time score, tap markets, change the
+<p align="center">
+  <a href="https://stanisic-dev.github.io/bet-settler/"><img alt="Open the live demo" src="https://img.shields.io/badge/%E2%96%B6%20%20Live%20demo-stanisic--dev.github.io%2Fbet--settler-ff5a1f?style=for-the-badge"></a>
+</p>
+
+Set a final and half-time score, tap markets, change the
 odds, and build a ticket with a void leg.
 
 ![demo](docs/demo.png)
@@ -98,6 +121,40 @@ checks run over all scores from 0-0 to 6-6 and every line from −4 to +4 in qua
 - exactly one 1X2 pick and exactly one of the nine HT/FT picks win;
 - `parseMarket(marketLabel(m))` gives back `m`.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  M["Market text<br/>'AH home -0.75'"] --> P["parse.ts"]
+  P --> S["settle.ts<br/>value vs line → win / half / push / loss"]
+  SC["Final + half-time score"] --> S
+  S --> T["ticket.ts<br/>accumulators, void legs"]
+  T --> PAY["payout multiplier"]
+```
+
+
+## Tech stack
+
+- TypeScript 5 (strict), no runtime dependencies
+- `node:test`
+- GitHub Actions, GitHub Pages demo
+
+
+## Project structure
+
+```text
+package.json
+src/index.ts
+src/parse.ts
+src/settle.ts
+src/ticket.ts
+src/types.ts
+test/parse-ticket.test.ts
+test/settle.test.ts
+tools/check-docs.mjs
+docs/            the browser demo, served by GitHub Pages
+```
+
 ## Limits
 
 - Football goals only. Corners, cards, player props and other sports are out of scope.
@@ -108,6 +165,17 @@ checks run over all scores from 0-0 to 6-6 and every line from −4 to +4 in qua
 - Ticket `result` is a label for display. When legs mix half-wins and half-losses the label says `half-loss`; the
   money is always in `payoutMultiplier`.
 
+## Contributing
+
+Issues and pull requests are welcome. Please keep changes small and run the tests before opening a PR; a bug report with a failing input is the most useful thing you can send me.
+
 ## License
 
 MIT
+
+---
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev"><img alt="stanisic-dev" src="docs/media/banner-mark.svg" width="28" height="28"></a><br>
+  <sub>Part of the <a href="https://github.com/stanisic-dev"><b>stanisic-dev</b></a> portfolio · built by Stanišić in Belgrade · <a href="mailto:stanisic.dev@gmail.com">stanisic.dev@gmail.com</a></sub>
+</p>
