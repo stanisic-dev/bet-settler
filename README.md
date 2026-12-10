@@ -132,13 +132,11 @@ flowchart LR
   T --> PAY["payout multiplier"]
 ```
 
-
 ## Tech stack
 
 - TypeScript 5 (strict), no runtime dependencies
 - `node:test`
 - GitHub Actions, GitHub Pages demo
-
 
 ## Project structure
 
